@@ -6,6 +6,8 @@
 
 This guide is the controlling production standard for the new target workflow. Read it before implementation, then read the specialist documents linked below. The existing bridge/card workflow is a separate, valid pipeline; do not silently replace it. The new workflow should be introduced as a distinct mode/skill or clearly isolated architecture so existing shorts remain reproducible.
 
+**Operating requirement:** throughout planning and production, follow [Progress Reporting and Dry-Run Protocol](PROGRESS_REPORTING_AND_DRY_RUN.md). Give meaningful progress updates, ask one consequential question at a time when necessary, and complete a desk-based dry run before substantial implementation.
+
 ## 1. Non-negotiable production rules
 
 1. **Camera is always alive.** Every shot has deliberate camera motion, even if extremely subtle: a slow push, drift, pan, tilt, orbit, crane, tracking move or controlled reframing. A static camera is permitted only if the user explicitly approves an exception.
@@ -295,6 +297,7 @@ Before selecting modelling, asset, image-generation, simulation or agent tools, 
 - [Quality assurance](QUALITY_ASSURANCE.md)
 - [Asset selection and creation](ASSET_SELECTION_AND_CREATION.md)
 - [User approval protocol](USER_APPROVAL_PROTOCOL.md)
+- [Progress reporting and dry-run protocol](PROGRESS_REPORTING_AND_DRY_RUN.md)
 - [Implementation hand-off](IMPLEMENTATION_HANDOFF.md)
 - [AI tool governance](AI_TOOL_GOVERNANCE.md)
 - [Existing repository audit](REFERENCE_ANIMATION_AUDIT_AND_UPGRADE_SPEC.md)
