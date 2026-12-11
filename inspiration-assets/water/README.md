@@ -26,7 +26,7 @@ These presets are illustrative starting values. A later shared lighting system s
 ## Run online
 
 1. Open this folder in StackBlitz:
-   https://stackblitz.com/github/sleepywebdev/claude-animated-shorts/tree/assets/water-inspiration/inspiration-assets/water
+   https://stackblitz.com/fork/github/sleepywebdev/claude-animated-shorts/tree/2a5197ccd318eb1e27f5bfb1828415f3fc51db6c/inspiration-assets/water?startScript=dev
 2. Wait for dependencies to install and the Vite preview to start. If it does not start automatically, open the StackBlitz terminal and run:
    npm run dev -- --host 0.0.0.0
 3. Compare the lighting presets, adjust wave intensity/speed, then click the water to create a ripple.
