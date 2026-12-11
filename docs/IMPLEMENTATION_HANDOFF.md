@@ -5,7 +5,7 @@ This document is for the coding/visual agent working in the user's VS Code envir
 
 ## Progress reporting and consultation
 
-Follow [Progress Reporting and Dry-Run Protocol](PROGRESS_REPORTING_AND_DRY_RUN.md) throughout the hand-off and implementation. Give the user a useful starting update, report meaningful milestones and blockers, and provide evidence at review gates. Ask one clear question at a time only when the answer changes a consequential decision. Do not silently assume approval. Before substantial implementation, complete the documented desk-based dry run and report only genuine gaps.
+Follow [Progress Reporting and Dry-Run Protocol](PROGRESS_REPORTING_AND_DRY_RUN.md) and maintain the [Production Ledger](PRODUCTION_LEDGER_TEMPLATE.md) throughout the hand-off and implementation. Use the [Scene Continuity and Reference Workflow](SCENE_CONTINUITY_AND_REFERENCE_WORKFLOW.md): a scene may be a reusable image reference, layered 2D composition, 3D environment or hybrid; do not assume a full 3D simulation or recreate unchanged backgrounds frame by frame. Give the user a useful starting update, report meaningful milestones and blockers, and provide evidence at review gates. Ask one clear question at a time only when the answer changes a consequential decision. Do not silently assume approval. Before substantial implementation, complete the documented desk-based dry run and report only genuine gaps.
 
 ## Before implementation
 1. Read the Production Master Guide and the relevant specialist standards.
