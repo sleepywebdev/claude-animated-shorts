@@ -117,7 +117,7 @@ A handful of authored poses, a fixed expression lookup or a camera-facing plane 
 
 Important interactions need real contact/interaction points and a visible, persistent consequence. Use physics only where it materially improves the result; authored animation and local compositing are valid alternatives.
 
-See `docs/CHARACTER_CONSTRUCTION.md`, `docs/ANIMATION_AND_CHARACTER_INTERACTION.md` and `docs/PHYSICS_AND_WORLD_INTERACTION.md`.
+See `docs/CHARACTER_CONSTRUCTION.md`, `docs/ANIMATION_AND_CHARACTER_INTERACTION.md`, `docs/PHYSICS_AND_WORLD_INTERACTION.md` and `docs/ANIMATION_AND_CHARACTER_STUDY.md`. The study retains camera, motion, character drawing/generation and depth techniques while excluding creator-specific style prescriptions. Never treat its measured appearance traits as required art direction.
 
 ## Camera, audio, rendering and QA
 
