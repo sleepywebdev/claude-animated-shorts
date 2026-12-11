@@ -291,6 +291,7 @@ Before selecting modelling, asset, image-generation, simulation or agent tools, 
 - [Lighting and presets](LIGHTING_AND_PRESETS.md)
 - [Character construction](CHARACTER_CONSTRUCTION.md)
 - [Animation and character interaction](ANIMATION_AND_CHARACTER_INTERACTION.md)
+- [Animation, camera and character construction research](ANIMATION_AND_CHARACTER_STUDY.md) — technique findings only; no borrowed visual-style mandate
 - [Cinematography and camera](CINEMATOGRAPHY_AND_CAMERA.md)
 - [Rendering and post-processing](RENDERING_AND_POST_PROCESSING.md)
 - [Quality assurance](QUALITY_ASSURANCE.md)
