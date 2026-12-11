@@ -1,7 +1,7 @@
-# Production Master Guide — Articulated 2D Characters in a 3D World
+# Production Master Guide — Articulated 2D Characters in Reusable Scenes
 
 **Status:** Approved production direction; documentation only.  
-**Engine direction:** Three.js for the 3D scene and rig; Remotion remains the render/composition host where the project already uses it.  
+**Runtime direction:** Remotion remains the render/composition host where the project already uses it. Use Three.js for 3D scene elements and rigs when a shot benefits from them; image references, layered 2D scenes and hybrid compositions are equally valid scene representations.  
 **Audience:** the coding/production agent implementing the pipeline in the user's VS Code workspace.
 
 This guide is the controlling production standard for the new target workflow. Read it before implementation, then read the specialist documents linked below. The existing bridge/card workflow is a separate, valid pipeline; do not silently replace it. The new workflow should be introduced as a distinct mode/skill or clearly isolated architecture so existing shorts remain reproducible.
@@ -12,12 +12,12 @@ This guide is the controlling production standard for the new target workflow. R
 
 1. **Camera is always alive.** Every shot has deliberate camera motion, even if extremely subtle: a slow push, drift, pan, tilt, orbit, crane, tracking move or controlled reframing. A static camera is permitted only if the user explicitly approves an exception.
 2. **No hard cuts or jerks by default.** Camera movement and transitions use continuous, eased curves. No instantaneous position, rotation, focal-length or FOV jumps. When a story needs a location change, plan a continuous camera route or a smooth transition; if neither is appropriate, ask the user before using a cut or dissolve.
-3. **Interactions change the world.** If a character digs, cuts, spills, crashes, opens, breaks or moves something, the underlying world state must actually change. Particles alone are not a substitute for a hole, dirt pile, groove, spill, dent, broken component or moved object.
+3. **Interactions create persistent visible changes.** If a character digs, cuts, spills, crashes, opens, breaks or moves something, the scene's visible state must change and remain changed in later frames/shots. This may be achieved through local image/reference edits, layers, compositing, geometry or simulation. Particles alone are not a substitute for a hole, dirt pile, groove, spill, dent, broken component or moved object.
 4. **Do not silently choose a materially different approach.** If a better technical or visual approach is identified, explain the trade-off and ask the user before changing the approved direction.
 5. **No placeholder-quality final assets.** Greybox primitives are for blocking only. Final assets must have intentional silhouette, proportions, geometry, materials, details and correct interaction points. A tank must read as a tank, not a rounded box; a tree must read as a designed tree, not a cylinder with a green sphere unless that is the intentionally approved style.
 6. **Visual quality outranks convenience.** Use procedural geometry, authored geometry, modified premade models or a combination—whichever achieves the best result. Free/easy assets are not automatically acceptable. A premade asset must be exceptional in style match, geometry, material quality, scale and licensing.
 7. **Plan every scene and shot before production.** Every shot must have a written visual and technical specification before detailed modelling or animation begins.
-8. **Preserve continuity.** Reused characters, props, locations, lighting states and physical damage must remain consistent across shots unless the script explicitly changes them.
+8. **Preserve continuity.** Reuse approved scene references and assets. Do not recreate unchanged backgrounds frame by frame. Character, prop, layout, lighting and interaction changes must remain consistent across shots unless the script explicitly changes them.
 9. **Show the user actual results.** Do not treat a plan, code diff or technical explanation as visual approval. Present representative rendered frames, turntables, motion previews or playblasts at the approval gates.
 10. **Do not hide uncertainty.** If a reference is missing, a model cannot be identified confidently, a visual target is ambiguous, or a task cannot be completed to the required quality, state that clearly and ask for what is needed.
 
@@ -33,8 +33,8 @@ The order below is the required default. Some work can overlap after dependencie
 | 3. Primary modelling | Replace blockout with correct silhouettes and main forms | Approved multi-angle model previews |
 | 4. Secondary/tertiary modelling | Add independent components, structural details and fine details | Complete asset review; no placeholder geometry |
 | 5. Materials and textures | Assign coherent, detailed, style-matched surface response | Material turntables and lighting-neutral review |
-| 6. Environment and terrain | Build ground, vegetation, background, atmosphere and world dressing | Environment review from all planned cameras |
-| 7. Physical world interaction | Implement stateful object changes, collisions, deformations and contact | Interaction tests prove real state changes |
+| 6. Environment and scene reference | Establish reusable background/reference, layers, environment assets and atmosphere in the chosen representation | Scene continuity review from all planned cameras |
+| 7. Interaction and persistent visual changes | Implement required contact, object changes and local scene edits using the suitable 2D/3D/hybrid method | Interaction tests prove visible cause/effect and continuity |
 | 8. Lighting | Implement global/local lighting and lighting presets | Same assets reviewed across required lighting states |
 | 9. Character construction and animation | Rig, draw, deform, animate, light and integrate characters | Pose, turn, contact and expression tests |
 | 10. Camera choreography | Refine continuous camera motion and transitions against narration | Full shot playblast with no unintended static/jerky movement |
@@ -97,8 +97,7 @@ For each scene:
 - block environmental boundaries and occluders;
 - establish camera positions, target points, lens/FOV and movement paths;
 - test whether every required action can occur without collisions or impossible reach;
-- check foreground/midground/background separation and screen-space readability;
-- preserve the blockout transforms as the coordinate foundation for final assets.
+- check foreground/midground/background separation and screen-space readability;- preserve the blockout transforms as the coordinate foundation for final assets.
 
 Render every planned shot from its intended camera. A blockout is not approved because the scene looks plausible in a free-fly viewport; it must work from the actual camera angles and throughout the camera movement.
 
@@ -139,7 +138,7 @@ Check materials under neutral lighting before tuning the scene lighting. Lightin
 
 ## 8. Stage 6 — Environment and terrain
 
-Construct the world as a coherent spatial environment, not a collection of disconnected props. Ground, road, fields, horizon, trees, signs, buildings, barriers and background elements must share scale, perspective, lighting and style.
+Establish the scene as a coherent reusable visual foundation, not a collection of disconnected props. The scene may be an image/reference plate, layered 2D composition, 3D environment or hybrid. Ground, road, fields, horizon, trees, signs, buildings, barriers and background elements must share scale, perspective, lighting and style. Reuse the approved background/reference across frames and shots; do not rebuild unchanged regions each time. Choose a representation that supports the planned camera movement. See [Scene Continuity and Reference Workflow](SCENE_CONTINUITY_AND_REFERENCE_WORKFLOW.md).
 
 Ground/terrain needs shape and surface variation. Roads need edges, shoulders, markings, cracks, grooves, debris and contact with roadside terrain where the camera can see them. Vegetation should have varied silhouettes, branching, foliage density, scale and placement; avoid obvious repeated copies. Distant elements may use cheaper representations only if the camera cannot reveal the simplification.
 
@@ -147,10 +146,10 @@ Every object visible in a shot must be deliberately designed, even if some detai
 
 ## 9. Stage 7 — Physical interaction and world state
 
-The world is stateful. Actions must update scene data and geometry, not merely spawn a visual effect.
+Actions must create a persistent visible change in the scene, not merely spawn a temporary visual effect. The scene does not have to be a fully simulated 3D world: modify only the affected region/layer/reference or geometry as appropriate.
 
 Examples:
-- digging: terrain height/mesh changes to form a hole; displaced dirt accumulates as a visible pile;
+- digging: the ground appearance changes to show a hole/depression and displaced dirt accumulates as a visible pile; this may be a local reference edit, layered patch, deformed terrain or geometry;
 - cutting: a groove or cut appears in the surface; cut material separates or is removed; debris/sparks support but do not replace the cut;
 - impact: the struck object changes position, bends, dents, breaks or deforms according to the action;
 - spill: liquid has a source, direction, spread, surface contact and persistent final state;
@@ -160,7 +159,7 @@ Examples:
 
 Use the simplest implementation that produces a convincing, coherent result. Full rigid-body simulation is not mandatory for every object. A hybrid of physics, constraints, authored animation and deterministic procedural deformation is acceptable, provided the result is genuinely stateful and not a cosmetic cheat.
 
-Persist state across shot boundaries. A damaged barrier cannot be intact in the next camera angle unless repaired or reset by the story. Build reusable interaction primitives: contact targets, grip constraints, hinge pivots, wheel rotation, collision proxies, deformable mesh regions, terrain editing and state snapshots.
+Persist the visible result across frames and shot boundaries. A damaged barrier cannot be intact in the next camera angle unless repaired or reset by the story. Reconstruct any requested frame from the approved scene reference plus all applicable visual changes up to that frame, so rendering out of order gives the same result. Use local edits, masks, layers, compositing, cached states, geometry or simulation as appropriate; full simulation is optional. See [Scene Continuity and Reference Workflow](SCENE_CONTINUITY_AND_REFERENCE_WORKFLOW.md).
 
 ## 10. Stage 8 — Lighting
 
@@ -197,7 +196,6 @@ Character animation must include believable weight, balance, anticipation, follo
 ## 12. Stage 10 — Camera choreography
 
 The camera is a storytelling instrument and remains in motion throughout the shot. Choose a movement that has purpose: reveal, follow, emphasise, transition, establish scale or direct attention.
-
 Use smooth interpolation (e.g. cubic Bézier, Catmull–Rom or carefully controlled spline paths) with eased velocity and acceleration. Avoid linear constant-speed motion when it feels mechanical. Ensure camera target/orientation is also interpolated smoothly. Lens/FOV changes must be deliberate and eased.
 
 Every shot must specify:
@@ -269,7 +267,7 @@ A production is not complete until:
 - every planned shot exists and matches the approved shot plan;
 - the character is recognisable and stable through all required views and actions;
 - world objects are detailed enough for their camera distance and story importance;
-- all required interactions create persistent, visible world-state changes;
+- all required interactions create persistent, visible scene changes;
 - character and environment lighting agree;
 - camera motion is continuous and smooth under the approved transition policy;
 - audio cues align with visible events and licensing is documented;
@@ -284,6 +282,8 @@ Before selecting modelling, asset, image-generation, simulation or agent tools, 
 ## Specialist documents
 
 - [Scene and shot planning](SCENE_AND_SHOT_PLANNING.md)
+- [Scene continuity and reference workflow](SCENE_CONTINUITY_AND_REFERENCE_WORKFLOW.md)
+- [Production ledger template](PRODUCTION_LEDGER_TEMPLATE.md)
 - [Greybox and blockout](GREYBOX_AND_BLOCKOUT.md)
 - [Three.js modelling standard](THREEJS_MODELLING_STANDARD.md)
 - [Materials and textures](MATERIALS_AND_TEXTURES.md)
