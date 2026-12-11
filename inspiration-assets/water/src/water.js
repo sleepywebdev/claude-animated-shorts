@@ -16,7 +16,7 @@ export function createWaterSurface({size=240,segments=160,waveScale=1,speedScale
   const near=new THREE.Color("#27b8bd"), middle=new THREE.Color("#087da5"), deep=new THREE.Color("#06345f");
   const colour=new THREE.Color();
   for(let i=0;i<positions.count;i++){
-    const z=basePositions[i*3+2], t=THREE.MathUtils.clamp((z+size*.5)/size,0,1);
+    const z=basePositions[i*3+2], t=THREE.MathUtils.clamp((size*.5-z)/size,0,1);
     if(t<.48) colour.copy(near).lerp(middle,t/.48);
     else colour.copy(middle).lerp(deep,(t-.48)/.52);
     colors.push(colour.r,colour.g,colour.b);
