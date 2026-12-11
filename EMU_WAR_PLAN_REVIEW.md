@@ -18,7 +18,7 @@
 - GitHub connector can read and commit text files but cannot install npm packages, execute TypeScript, launch a browser, or render Remotion frames. Therefore no compile/render/QA pass is claimed.
 
 ## Opening-scene implementation status
-The first scene exists at `src/videos/emu/EmuWarOpening.tsx` and is registered as `EmuWarOpening` (126 frames / 4.2 seconds). It uses a procedural 3D field, simple Lewis-gun geometry, and CanvasTexture 2D character cards. It is an animatic prototype, not a final look-matched shot.
+The first scene exists at `src/videos/emu/EmuWarOpening.tsx` and is registered as `EmuWarOpening` (36 frames / 1.2 seconds in `src/Root.tsx`). It uses a procedural 3D field, simple Lewis-gun geometry, and CanvasTexture 2D character cards. It is an animatic prototype, not a final look-matched shot.
 
 ### Differences still to fix before calling it style-matched
 1. The shared world-ink, lens, bloom, tone-map and grade stack is now wired into this composition; it still needs an actual render to verify shader compatibility and line quality.
