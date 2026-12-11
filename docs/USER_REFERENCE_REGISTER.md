@@ -25,19 +25,19 @@ There are **13 distinct image files**. Exact byte-for-byte duplicate uploads wer
 
 The prepared reference pack uses this layout:
 
-`references/storyboards/wwi-trenches/sheet-01-variant-a.jpg`  
-`references/storyboards/wwi-trenches/sheet-01-variant-b.jpg`  
-`references/storyboards/wwi-trenches/sheet-02-variant-a.jpg`  
-`references/storyboards/wwi-trenches/sheet-02-variant-b.jpg`  
-`references/storyboards/wwi-trenches/sheet-03-variant-a.jpg`  
-`references/storyboards/wwi-trenches/sheet-03-variant-b.jpg`  
-`references/storyboards/wwi-trenches/sheet-06.jpg`  
-`references/storyboards/wwi-trenches/sheet-07.jpg`  
-`references/storyboards/wwi-trenches/sheet-08-variant-a.jpg`  
-`references/storyboards/wwi-trenches/sheet-08-variant-b.jpg`  
-`references/storyboards/wwi-trenches/sheet-09.jpg`  
-`references/storyboards/wwi-trenches/sheet-10-variant-a.jpg`  
-`references/storyboards/wwi-trenches/sheet-10-variant-b.jpg`
+`user-references/wwi-trenches/sheet-01-variant-a.jpg`  
+`user-references/wwi-trenches/sheet-01-variant-b.jpg`  
+`user-references/wwi-trenches/sheet-02-variant-a.jpg`  
+`user-references/wwi-trenches/sheet-02-variant-b.jpg`  
+`user-references/wwi-trenches/sheet-03-variant-a.jpg`  
+`user-references/wwi-trenches/sheet-03-variant-b.jpg`  
+`user-references/wwi-trenches/sheet-06.jpg`  
+`user-references/wwi-trenches/sheet-07.jpg`  
+`user-references/wwi-trenches/sheet-08-variant-a.jpg`  
+`user-references/wwi-trenches/sheet-08-variant-b.jpg`  
+`user-references/wwi-trenches/sheet-09.jpg`  
+`user-references/wwi-trenches/sheet-10-variant-a.jpg`  
+`user-references/wwi-trenches/sheet-10-variant-b.jpg`
 
 A README and SHA-256 manifest accompany the images in the prepared ZIP. The image files themselves are **not yet committed to this branch**: the available GitHub connector can update text files but does not provide a binary-file upload operation. Do not treat these intended paths as present until the ZIP is added and verified in the repository.
 
