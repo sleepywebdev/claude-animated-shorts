@@ -185,3 +185,185 @@ For any adopted technique, test one representative character/shot in the actual 
 ## 7. Original study inventory
 
 The old bundle contained 20 contact sheets, 38 extracted stills, eight written reports (`CONTEXT.md`, `characters.md`, `depth.md`, `grade.md`, `lighting.md`, `motion.md`, `outlines.md`, `textures.md`), `STYLE_BIBLE.md`, plus scripts, CSV/JSON measurements, crops, side-by-sides and prototype recipes. This cleaned document draws primarily from motion, characters and the DOF portion of depth. Grade, palette, lighting appearance, outline style, texture appearance and creator-specific look recommendations were reviewed but excluded.
+
+
+## 8. Detailed implementation patterns retained from the original technical reports
+
+These patterns are retained because they describe timing, geometry, attachment or measurable behaviour. They are not a required software architecture.
+
+### 8.1 Camera path calculation
+
+A camera key should define its frame, duration, transition type, position and look target. Avoid blending the camera transform with a curve that produces an unexpectedly high first-frame velocity.
+
+For smootherstep easing:
+```ts
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+export const glide = (u: number) => {
+  const x = clamp01(u);
+  return x * x * x * (x * (6 * x - 15) + 10);
+};
+// Peak speed for a scalar move is 1.875 * distance / duration.
+```
+
+The original implementation proposal separated a true cut from an interpolated key:
+```ts
+type CameraKey = {
+  frame: number;
+  duration?: number;
+  cut?: boolean;
+  sample: (frame: number) => CameraState;
+};
+```
+Use the curve for continuous moves; use an explicitly authored transition for a genuine location/reframing change. Do not use an easing function to disguise a move whose distance cannot reasonably fit its duration.
+
+### 8.2 Quiet pushes
+
+A push can be expressed as movement from camera position toward a look point, with the remaining distance reduced by a per-frame factor:
+```ts
+function pushToward(pos: Vec3, look: Vec3, elapsedFrames: number, rate: number) {
+  const remaining = Math.pow(1 - rate, Math.max(0, elapsedFrames));
+  return look + (pos - look) * remaining;
+}
+```
+This is a conceptual formula; use vector operations appropriate to the project's math library. The study's examples were 0.0015–0.0035 per frame for quiet pushes and about 0.006 per frame for short emphasis pushes. Check final framing and avoid pushing through the subject or changing scale unintentionally.
+
+### 8.3 Short impact pulse
+
+The source implementation used a pulse that alternated sign each frame and decayed to zero over a short fixed window:
+```ts
+function impactPulse(frame: number, start: number, strength: number, duration = 7) {
+  const n = frame - start;
+  if (n < 0 || n >= duration) return 0;
+  return strength * (n % 2 ? -1 : 1) * Math.pow(1 - n / duration, 1.5);
+}
+```
+The source values were calibrated around a 3 px offset at 720p and a small roll contribution. Scale the effect for output resolution and camera distance. Keep it short; do not layer a long camera shake on top.
+
+### 8.4 Gait phase and foot locking
+
+A gait should have one authoritative phase shared by the body and limbs. The original proposal used a normalized cycle and derived movement from its sine/cosine. A more general structure:
+```ts
+type GaitSample = {
+  phase: number;          // normalized 0..1
+  stanceFoot: "left" | "right";
+  pelvisHeight: number;
+  torsoLean: number;
+  leftHip: number;
+  rightHip: number;
+  leftKnee: number;
+  rightKnee: number;
+  leftFootLift: number;
+  rightFootLift: number;
+};
+```
+During stance, keep the foot target fixed in world space. During swing, release the target and move the foot along an arc to the next contact point. Root speed and step length must agree. If a character walks in place, root travel is zero and the feet cycle relative to the body; if the character translates through the world, the stance constraint must compensate for that translation.
+
+### 8.5 Blink state
+
+The source's four-frame blink was encoded as half / shut / shut / half. A parameterized implementation can expose a normalized lid value:
+```ts
+const blinkEnvelope = [0.5, 1, 1, 0.5];
+function lidAt(blinkFrame: number) {
+  return blinkEnvelope[blinkFrame] ?? 0;
+}
+```
+Schedule blinks per character, and optionally align one with an expression transition. Avoid synchronizing an entire crowd unless the story intentionally calls for it.
+
+### 8.6 Action timing
+
+An action event should be represented by explicit timing markers rather than a single long interpolation:
+- anticipation begins;
+- anticipation reaches its held pose;
+- contact frame;
+- impact/effect window;
+- follow-through/settle ends.
+
+For the studied strike example, the wind-up occupied a few frames, the pose was held for several, contact occurred on one frame, and the impact ring lasted about 4–5 frames. This is a timing reference, not a universal strike template. A heavy object, soft contact or long reaction will need different timing.
+
+### 8.7 Parametric character contour
+
+A reusable outline generator can use signed powers of the unit circle:
+```ts
+const signedPow = (v: number, p: number) => Math.sign(v) * Math.pow(Math.abs(v), p);
+const x = signedPow(Math.cos(angle), 2 / exponentX);
+const y = signedPow(Math.sin(angle), 2 / exponentY);
+```
+Then apply controlled taper, facing asymmetry, rotation and seeded low-frequency variation. Keep all parameters attached to the character definition. This allows a head, torso or accessory silhouette to be regenerated consistently, while a separate set of view parameters handles front, side and three-quarter views. Use a different contour model if the chosen design requires it.
+
+### 8.8 Layer and clothing construction
+
+A 2D drawing pipeline can use a canvas group or vector layer for each part. A 3D pipeline can use separate meshes, skinned geometry or material regions. In either case:
+- rear-facing components render behind the body;
+- garment surfaces follow the body volume;
+- straps and belts wrap around the body and disappear naturally at the far edge;
+- hair/headwear attach to the head rather than to the camera;
+- hand-held props have grip transforms;
+- occlusion order is defined, not left to accidental draw order.
+
+The original study's clipping helper used a closed body contour as a clip mask before painting straps and surface detail. That is a useful 2D technique. For a 3D character, equivalent behaviour comes from UVs, surface-attached geometry, skinning or a material mask.
+
+### 8.9 Face controls and presets
+
+Use expression names as convenient authored presets, not as the only available states. A face rig can expose:
+```ts
+type FaceControls = {
+  gazeX: number;
+  gazeY: number;
+  blink: number;
+  browLeft: number;
+  browRight: number;
+  mouthOpen: number;
+  mouthWidth: number;
+  jawOpen: number;
+  headTilt: number;
+};
+```
+Add project-specific parameters only when required. Blend between presets and key individual controls for nuanced acting. Keep the controls in head-local space so the face remains attached through a turn.
+
+### 8.10 Turn and multi-view acceptance sequence
+
+Test a turn as a continuous sequence, not a set of disconnected stills:
+1. front neutral;
+2. front-to-three-quarter;
+3. side;
+4. rear three-quarter;
+5. back;
+6. reverse back-to-front;
+7. repeat with headwear, layered clothing and at least one attached accessory.
+
+Inspect whether garment boundaries, straps, hair, headwear and props remain attached; whether far-side features disappear or compress plausibly; whether the silhouette changes coherently; and whether the character pops when the camera crosses a view threshold. Add a prop reach/grip and a short walk after the turn test.
+
+### 8.11 Historical camera key audit
+
+The source motion report also listed the legacy bridge camera keys that produced excessively rapid reframes. These are historical diagnostic data, not camera instructions for new shorts:
+
+| Frame | Shot | Translation | Zoom change | Computed peak | Source recommendation |
+|---:|---:|---:|---:|---:|---|
+| 48 | 1 | 129 px | +64% | 106 px/f | glide ~37 f |
+| 88 | 1 | 338 px | +34% | 94 | glide ~32 f |
+| 190 | 2 | 36 px | +24% | 37 | glide ~18 f |
+| 246 | 2 | 97 px | +26% | 47 | glide ~18 f |
+| 283 | 3 | 150 px | +170% | 164 | separate reframe |
+| 353 | 3 | 346 px | +54% | 112 | glide ~40 f |
+| 444 | 4 | 1574 px | −104% | 373 | separate reframe |
+| 497 | 4 | 606 px | +39% | 80 | separate reframe |
+| 534 | 5 | 898 px | −6% | 203 | separate reframe |
+| 585 | 5 | 22 px | +20% | 35 | glide ~18 f |
+| 643 | 6 | 486 px | −39% | 79 | separate reframe |
+| 717 | 6 | 317 px | −126% | 218 | separate reframe |
+| 768 | 6 | 254 px | +38% | 76 | glide ~29 f |
+| 823 | 7 | 204 px | −57% | 84 | glide ~35 f or separate reframe |
+| 871 | 7 | 411 px | +88% | 159 | separate reframe |
+| 925 | 7 | 1437 px | −1% | 276 | separate reframe |
+| 987 | 8 | 2011 px | −275% | 427 | separate reframe |
+| 1039 | 8 | 2631 px | +39% | 488 | separate reframe |
+| 1062 | 8 | 826 px | −86% | 230 | separate reframe |
+| 1217 | 10 | 57 px | +24% | 39 | glide ~18 f |
+| 1560 | 12 | 49 px | −35% | 45 | glide ~20 f |
+| 1685 | 13 | 1045 px | +28% | 115 | separate reframe |
+| 1770 | 14 | 1928 px | +75% | 392 | separate reframe |
+| 1905 | 15 | 15 px | +46% | 76 | glide ~26 f |
+| 1962 | 15 | 164 px | −153% | 202 | crane/pull-out ~90 f |
+
+The "separate reframe" recommendations were based on the size of the legacy move and the studied motion sample. They should not be blindly applied to another story or camera.
+
