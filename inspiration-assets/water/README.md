@@ -42,7 +42,7 @@ The sun direction controls the visible sun and directional light; the renderer c
 ## Run online
 
 1. Open this folder in StackBlitz:
-   https://stackblitz.com/fork/github/sleepywebdev/claude-animated-shorts/tree/codex/production-skill/inspiration-assets/water?startScript=dev
+   https://stackblitz.com/fork/github/sleepywebdev/claude-animated-shorts/tree/2b6ac4b9850826a39a7d033b2e0ae73a84cd7113/inspiration-assets/water?startScript=dev
 2. Wait for dependencies to install and the Vite preview to start. If it does not start automatically, open the StackBlitz terminal and run:
    npm run dev -- --host 0.0.0.0
 3. Compare the lighting presets, adjust wave intensity/speed, then click the water to create a ripple.
