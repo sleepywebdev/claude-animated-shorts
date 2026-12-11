@@ -29,7 +29,8 @@ try{
   const hemisphere=new THREE.HemisphereLight("#d9efff","#52606a",.72);scene.add(hemisphere);
   const sun=new THREE.DirectionalLight("#fff1d5",3.2);
   sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-  Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:.5,far:150});\n  sun.shadow.camera.updateProjectionMatrix();
+  Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:.5,far:150});
+  sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.bias=-.00018;sun.shadow.normalBias=.025;
   sun.target.position.set(0,0,-8);scene.add(sun,sun.target);
 
