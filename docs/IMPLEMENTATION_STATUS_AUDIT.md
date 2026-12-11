@@ -67,6 +67,13 @@ The character-sheet requirement has now been made explicit in `docs/CHARACTER_CO
 5. **Frame-sheet workflow persistence:** the Emu War and bunker workflows upload GitHub Actions artifacts with seven-day retention, not permanent repository files. A successful workflow run is required before claiming an artifact exists.
 6. **Character sheet gap:** the character-sheet deliverable was previously implied by multi-view review but not explicitly required before detailed construction. It is now explicit in the Codex skill and character standards.
 
+## Reworked reference study
+
+- Added `docs/ANIMATION_AND_CHARACTER_STUDY.md` as a cleaned agent-facing replacement for the old style-led study.
+- Retained camera measurement/movement, walk mechanics, foot planting, blinks, expression and mouth timing, anticipation/impact, turn stability, character drawing/generation, multi-view construction and depth-of-field measurement.
+- Excluded creator-specific palette, grading, outline, texture, lighting appearance and other visual-style prescriptions. The old `STYLE_BIBLE.md` is explicitly not a controlling guide.
+- This is a synthesis from the original reports. It does not claim that the old private research files have already been removed from every branch or Git history.
+
 ## Remaining implementation gaps
 
 - Bring the Codex skill and current production code into one deliberately maintained branch without replacing the bridge/card pipeline.
