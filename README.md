@@ -18,7 +18,7 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 
 The [Production Master Guide](docs/PRODUCTION_MASTER_GUIDE.md) is the controlling standard for the new articulated-2D-character-in-a-3D-world workflow. It defines the full production sequence from reference lock and shot planning through greyboxing, detailed modelling, materials, environment, physical interaction, lighting, character rigging/animation, continuous camera choreography, rendering and QA.
 
-The master guide links to detailed specialist standards for every stage, including user approval, implementation hand-off and [AI tool governance](docs/AI_TOOL_GOVERNANCE.md). Tool governance makes the Three.js runtime the source of truth, keeps premade assets optional, defines how procedural and external tools should be selected, and requires actual rendered evidence. These are approved production requirements, not claims that the new pipeline is already implemented.
+The master guide links to detailed specialist standards for every stage, including user approval, implementation hand-off, [AI tool governance](docs/AI_TOOL_GOVERNANCE.md) and the [progress reporting and dry-run protocol](docs/PROGRESS_REPORTING_AND_DRY_RUN.md). Tool governance makes the Three.js runtime the source of truth, keeps premade assets optional, defines how procedural and external tools should be selected, and requires actual rendered evidence. These are approved production requirements, not claims that the new pipeline is already implemented.
 
 The existing bridge/card workflow remains a separate pipeline and must not be replaced or destabilised as part of the new system. See the [reference animation audit and upgrade specification](docs/REFERENCE_ANIMATION_AUDIT_AND_UPGRADE_SPEC.md) for the verified repository audit, current gaps, architecture recommendation and implementation notes.
 
@@ -34,4 +34,4 @@ Claude then follows `SKILL.md`: topic and facts, then script, then voice, then t
 - Story, characters, voice and visual references should be project-specific and cleared for use.
 
 ## License
-The code and docs are MIT (see `LICENSE`). The reference frames are included for style study only.
+The code and docs are MIT (see `LICENSE`). The new production workflow requires project-specific, user-approved references; do not assume legacy study material is present.
