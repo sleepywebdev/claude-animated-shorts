@@ -275,6 +275,10 @@ A production is not complete until:
 - user approval is recorded;
 - the project can be rerendered from documented settings and source assets.
 
+## Tool governance
+
+Before selecting modelling, asset, image-generation, simulation or agent tools, follow the [AI Tool Governance standard](AI_TOOL_GOVERNANCE.md). It establishes that the Three.js runtime is the source of truth, tool choice follows the production requirement, external assets are optional and must pass quality/licensing checks, and actual rendered evidence is required. This standard governs the execution of every production stage; it does not replace the pipeline.
+
 ## Specialist documents
 
 - [Scene and shot planning](SCENE_AND_SHOT_PLANNING.md)
@@ -292,4 +296,5 @@ A production is not complete until:
 - [Asset selection and creation](ASSET_SELECTION_AND_CREATION.md)
 - [User approval protocol](USER_APPROVAL_PROTOCOL.md)
 - [Implementation hand-off](IMPLEMENTATION_HANDOFF.md)
+- [AI tool governance](AI_TOOL_GOVERNANCE.md)
 - [Existing repository audit](REFERENCE_ANIMATION_AUDIT_AND_UPGRADE_SPEC.md)
