@@ -18,6 +18,10 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
 | `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
 
+## Target animation upgrade audit
+
+The current skill is the bridge-focused, card-based character pipeline. It is not yet the articulated 3D-skeleton / per-pose 2D character system described in the reference-animation breakdown. See the [reference animation audit and upgrade specification](docs/REFERENCE_ANIMATION_AUDIT_AND_UPGRADE_SPEC.md) for the verified implementation gaps, concrete defects, proposed architecture, frame-sheet workflow and implementation hand-off. This is a documentation-first plan; executable code and visual generation require user consultation before implementation.
+
 ## Install
 1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).
 2. You need [Remotion](https://www.remotion.dev/) with `@remotion/three`, plus Node, Python 3 and ffmpeg.
