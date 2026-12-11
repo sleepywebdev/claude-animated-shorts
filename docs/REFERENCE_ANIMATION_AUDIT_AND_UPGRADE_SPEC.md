@@ -43,10 +43,7 @@ The audited main branch is primarily a **Claude skill and reusable template repo
 |---|---|
 | README.md | Repository overview, installation and contents |
 | SKILL.md | The current production workflow and style rules |
-| references/STYLE_BIBLE.md | Measured notes about the existing style references |
-| references/reports/ | Reports on characters, depth, grade, lighting, motion, outlines and textures |
-| references/frames/ | Individual extracted JPEG reference frames |
-| references/sheets/ | Twenty existing reference contact sheets |
+| `references/` legacy style-study bundle | Removed from this branch because it was unrelated to the newly approved production direction. Do not treat the old study reports or extracted frames as current project requirements. |
 | templates/bridge/ | Bridge-specific Three.js world, story, camera, characters and post-processing |
 | templates/audio/ | Procedural sound effects, music synthesis, timing and mixing |
 | templates/scripts/ | Still rendering, bridge shot parsing, image comparison and output QA |
@@ -60,11 +57,11 @@ The current conversation has no attached video files. A Library search did not i
 
 The Library does contain older videos belonging to other projects, but there is no reliable basis for treating them as the intended references. They are not used as substitutes.
 
-### 2.3 Existing reference sheets are not the requested sheets
+### 2.3 Legacy reference material removed
 
-The repository already has twenty sheets under references/sheets. These belong to its existing style-study collection. They are not sheets of the newly described tutorial or its example videos.
+The previous style-study reports, extracted JPEG frames and contact sheets were removed from this branch. They were not the user's newly supplied tutorial/example-video references and should not be used as authoritative visual targets for the new production direction.
 
-The current scripts also create output-QA contact sheets and render selected stills from Remotion compositions. Neither action automatically extracts and analyses frames from an arbitrary supplied reference MP4.
+The current scripts still create output-QA contact sheets and render selected stills from Remotion compositions. Neither action automatically extracts and analyses frames from an arbitrary supplied reference MP4.
 
 ## 3. Transcript requirements as engineering requirements
 
@@ -468,7 +465,7 @@ For each sheet, annotate timestamps and distinguish what is directly visible fro
 
 ### 7.5 Keep the three current sheet types distinct
 
-- references/sheets/ contains the repository's existing style-study sheets.
+- The former `references/sheets/` style-study collection has been removed; any new reference-video analysis must be generated from the exact user-approved source videos.
 - short_qa.py creates compact contact sheets for checking a rendered output.
 - The GitHub Actions workflows render selected stills from Remotion compositions and assemble those images.
 - A new reference-video analysis tool must accept arbitrary input videos and extract their frames independently of the Remotion composition renderer.
@@ -619,7 +616,7 @@ The audit was based on these repository files and paths:
 
 - README.md — repository purpose, installation and current contents.
 - SKILL.md — current pipeline, character, world, audio and rendering workflow.
-- references/STYLE_BIBLE.md and references/reports/ — current style-study notes and reports.
+- The legacy `references/` study bundle was present during the original audit and has since been removed from this branch.
 - templates/bridge/toon.ts — Canvas2D procedural drawing, fixed expression enum and limited front/side pose modes.
 - templates/bridge/cast.ts — CanvasTexture pool, billboard Actor, blink timing, character placement and Canvas2D light direction.
 - templates/bridge/cardshade.ts — custom lit-card shader.
