@@ -23,7 +23,7 @@ If the full Remotion host project is not present in the current workspace, say s
 
 ## Operating rules
 
-- Follow the 12-stage process in the Production Master Guide. Do not jump straight to detailed modelling or animation.
+- Follow the five-step creative process in the Production Master Guide. The detailed technical documents are supporting references: consult only the parts that matter to the current scene or task. Do not turn every asset into an unnecessary technical checklist.
 - Give concise progress updates at meaningful milestones and approval gates. Follow the exact status vocabulary and reporting protocol in `docs/PROGRESS_REPORTING_AND_DRY_RUN.md`.
 - Ask one clear, consequential question at a time only when missing information would materially change the story, design, architecture, licensing, performance or deliverable. Do not ask questions already answered in the repository or conversation.
 - Complete a desk-based dry run before substantial implementation. A dry run is planning/audit only: it must not create code, assets or renders.
@@ -34,25 +34,21 @@ If the full Remotion host project is not present in the current workspace, say s
 - Do not silently change approved art direction, representation, camera language, model construction method or output scope. Explain the benefit and trade-offs and ask before a material change.
 - Keep user-facing decisions concise. Make routine, reversible implementation choices without burdening the user.
 
-## Required production sequence
+## The creative process
 
-Use the following as the default order. Read the Master Guide for exit criteria and the linked specialist documents for exact requirements.
+Follow this simple visual sequence for **every planned scene and shot**. Plan the whole short before detailed production begins.
 
-0. **Brief and reference lock** — establish topic, audience, duration, aspect ratio, style, narration/audio needs, constraints, references, rights and approvals.
-1. **Scene and shot planning** — research and script the story; map narration/action to a complete shot bible and one canonical frame-based timeline before detailed production.
-2. **Greybox/blockout** — test staging, scale, composition, camera paths, timing and feasibility using temporary geometry/layers only.
-3. **Primary modelling** — create or adapt the correct hero silhouettes and main forms.
-4. **Secondary/tertiary modelling** — add functional components, structural details and close-camera details; no greybox primitives as final hero assets.
-5. **Materials and textures** — establish surface properties separately from lighting; review under neutral conditions and approved looks.
-6. **Environment and scene reference** — establish a reusable image/reference plate, layered 2D scene, 3D environment or hybrid. Reuse unchanged backgrounds; do not recreate the entire background every frame.
-7. **Interaction and persistent visual changes** — make actions leave visible consequences that remain in later frames/shots. Use local image edits, masks, layers, compositing, transforms, geometry or simulation as appropriate; full 3D simulation is not mandatory.
-8. **Lighting** — implement coherent shared scene lighting and reusable presets. One canonical sun/light state must drive relevant objects, characters, highlights and shadows; do not invent independent random shadow directions or bake changing lighting into base textures.
-9. **Character construction and animation** — follow the approved articulated rig/2D appearance direction, expression blending, clothing/accessory coherence, contact and turn tests.
-10. **Camera choreography** — author deliberate smooth/eased camera movement for every shot, even if subtle, unless the user explicitly approves a static exception. Avoid hard cuts/jerks by default; consult before exceptions.
-11. **Rendering, finishing and audio** — use the actual project renderer, locked timing, reproducible settings, licensed/original audio, separate stems where supported and documented output settings.
-12. **QA and approval** — inspect representative frames and full playback; run available automated checks; report defects and limitations; obtain approval before final delivery.
+1. **Plan the scenes and shots.** Work out what the audience should see in every shot, what happens, how the shots connect, and what the camera needs to show. Use the user's references as guidance and inspiration, not as designs that must be copied.
+2. **Block out the scenes.** Start with plain grey, untextured shapes. Arrange the characters, objects and surroundings, and test the camera angles and movement. This is only a rough layout, not the finished artwork.
+3. **Create the real shapes and models.** Replace the rough shapes with the actual forms needed by the scene. Important objects should have the right recognisable shape; for example, a car or aircraft should be a model with its real form, not a flat picture or a texture pretending to be one.
+4. **Give everything its proper surface and detail.** Choose materials, textures, colours and smaller details that match the references and the scene. Surfaces should look like what they represent: water should read as reflective water, metal as metal, wood as wood, and so on. Do not treat a flat colour or a basic gloss setting as finished texturing.
+5. **Light the scene and finish the camera work.** Make the lighting suit the scene and agree across its objects, characters and shadows. Refine the camera into deliberate, creative, smooth movement and angles. Avoid sudden jerks or hard cuts by default.
 
-Some work may overlap only after dependencies are stable. Never skip a stage just to save time.
+Keep the scene consistent between shots. If something changes because of an action, that change should still be visible later. Reuse what is already right instead of rebuilding it unnecessarily.
+
+These are the creative stages, not a demand to use a particular software package or technical method. Choose the simplest approach that achieves the intended visual result. Use the specialist documents below only when they help with the current scene or asset; do not burden the user with implementation jargon, irrelevant systems or long technical checklists. Ask before making a significant change to the approved visual direction.
+
+The more detailed guidance later in this document explains how to achieve particular results. It does not add extra creative stages or require every technique to be used in every shot.
 
 ## Scene representation and continuity
 
