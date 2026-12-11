@@ -38,6 +38,7 @@ Specialist standards:
 - [Lighting and presets](docs/LIGHTING_AND_PRESETS.md)
 - [Character construction](docs/CHARACTER_CONSTRUCTION.md)
 - [Animation and character interaction](docs/ANIMATION_AND_CHARACTER_INTERACTION.md)
+- [Animation, camera and character construction research](docs/ANIMATION_AND_CHARACTER_STUDY.md) — cleaned technical study; no borrowed visual-style mandate
 - [Cinematography and camera](docs/CINEMATOGRAPHY_AND_CAMERA.md)
 - [Rendering and post-processing](docs/RENDERING_AND_POST_PROCESSING.md)
 - [Quality assurance](docs/QUALITY_ASSURANCE.md)
