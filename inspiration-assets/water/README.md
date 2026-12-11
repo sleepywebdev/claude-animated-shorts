@@ -1,32 +1,48 @@
 # Water — Inspiration Asset 001
 
-**Status:** First technical/visual study; not an approved final art direction.  
-**Purpose:** Establish a reusable water surface that can be adapted to the requirements of an individual short.
+**Status:** Updated material/look-development study; still awaiting visual review and approval.  
+**Purpose:** A reusable water surface that can be adapted to the needs of an individual short.
 
-## Design brief
+## Creative target
 
-This study targets a clear, moderately moving river or lake surface. It is a starting point, not a fixed look. The production agent may change geometry, colour, wave scale, transparency, roughness, shoreline, foam, reflections or interaction when the scene calls for something different: ocean swell, shallow stream, muddy water, frozen surface, stylised/cartoon water, rain, waterfall or underwater shots.
+Water must read as water, not as a solid blue or turquoise sheet. The surface should visibly reflect its surroundings and light, with reflections broken and animated by the moving surface. The overall look should feel fluid and dimensional, with both broad wave movement and fine surface detail.
 
-## Construction decisions
+This is a starting point, not a fixed look. Change the shape, colour, wave scale, transparency, roughness, reflections, shoreline, foam and interaction when the scene calls for something different: calm lake, fast river, ocean swell, shallow stream, muddy water, frozen surface, stylised/cartoon water, rain, waterfall or underwater shot.
 
-- **Actual surface geometry:** a subdivided plane is displaced by authored directional wave functions. The wave field is deterministic and can be evaluated at an absolute time, rather than relying on random per-frame changes.
-- **Material separate from illumination:** water colour is albedo. Roughness, clearcoat and environment reflections describe its surface response; they do not bake in a particular time of day.
-- **One coherent sun:** a single directional-light vector controls the visible sun position, direct illumination and cast-shadow direction. The water uses the same scene lighting and shadow map as the test objects.
-- **Reflections:** a dynamic cube-camera capture reflects the actual sky, visible sun and nearby scene elements. The water is hidden during capture to avoid recursive self-reflection.
-- **Depth colour:** vertex colour transitions from shallower turquoise to deeper blue. This is a visual depth cue, not a physical water-volume simulation.
-- **Interaction:** clicking/tapping the surface adds a deterministic expanding ripple. This is a preview interaction; production interactions should be driven by the shot timeline and recorded in scene visual-change data.
-- **No mandatory full-world simulation:** water can be a 3D asset, a selected 3D element in a hybrid scene, or replaced by a 2D/reference treatment when the shot does not need dynamic depth or reflections.
+Use the user's reference photos as the visual guide when they are available to the production agent. Do not claim an exact match without comparing an actual render against those references. References are inspiration and may be adapted to the scene.
+
+## How this version is built
+
+The water is treated as a real surface first, then given its appearance:
+
+- **Surface shape:** a subdivided plane carries deterministic, overlapping waves. Broad waves move the geometry itself, including a small amount of horizontal crest movement.
+- **Fine surface texture:** two seamless, procedural normal maps add different scales and directions of small ripples. They move independently so the surface does not look like a static repeated pattern.
+- **Reflective material:** a physically based water material uses a low, stable roughness, a clear reflective top layer and the live scene environment. The normal detail distorts reflections across the moving surface.
+- **Environment reflections:** a dynamic cube-camera capture reflects the actual sky, visible sun and nearby scene elements. The water is hidden during capture to avoid recursive self-reflection.
+- **Water colour:** subdued teal-to-deep-blue tint supports the reflected environment rather than overpowering it. It is a base surface colour, not a painted-on reflection.
+- **Lighting separation:** lighting presets change the sky, sun, fill light and exposure. They do not secretly change the water's base roughness or texture to fake a different time of day.
+- **Interaction:** clicking/tapping the surface adds a deterministic expanding ripple. This is a preview interaction; production interactions should be driven by the shot timeline and saved scene state.
+
+## The five-step process applied
+
+1. **Plan:** define what kind of water the shot needs and study the references for reflection, movement, colour and surface character.
+2. **Block out:** use a plain surface and camera to establish the visible area, scale and viewpoint.
+3. **Shape:** build the actual water surface and broad wave movement.
+4. **Surface:** create the reflective material and layered fine texture; inspect whether reflections are clear, believable and appropriately distorted.
+5. **Light and camera:** test the same material under the lighting looks and intended camera movement.
+
+The technical choices above are only what this water study needs. They are not requirements for every scene or every kind of water.
 
 ## Lighting presets
 
-The preview includes Daylight, Golden hour, Overcast and Night. Each preset changes the shared sun direction/elevation, sun colour/intensity, hemisphere fill, sky colours, water roughness and reflection intensity. Shadows are generated by the renderer from the actual light and object positions; their direction is not independently randomised.
+The preview includes Daylight, Golden hour, Overcast and Night. Each preset changes the sun direction/colour/intensity, sky, fill and exposure. The water material remains the same, so its surface identity is not being rewritten to imitate lighting.
 
-These presets are illustrative starting values. A later shared lighting system should own canonical preset definitions and pass the same light state to every object in a scene. Water must not create its own unrelated sun or shadow direction.
+The sun direction controls the visible sun and directional light; the renderer calculates shadows from the scene. A later shared lighting system should own canonical preset definitions and pass the same light state to every object in a scene.
 
 ## Run online
 
 1. Open this folder in StackBlitz:
-   https://stackblitz.com/fork/github/sleepywebdev/claude-animated-shorts/tree/2a5197ccd318eb1e27f5bfb1828415f3fc51db6c/inspiration-assets/water?startScript=dev
+   https://stackblitz.com/fork/github/sleepywebdev/claude-animated-shorts/tree/codex/production-skill/inspiration-assets/water?startScript=dev
 2. Wait for dependencies to install and the Vite preview to start. If it does not start automatically, open the StackBlitz terminal and run:
    npm run dev -- --host 0.0.0.0
 3. Compare the lighting presets, adjust wave intensity/speed, then click the water to create a ripple.
@@ -43,21 +59,25 @@ Vite prints a local URL (normally http://localhost:5173). For a production build
     npm run build
     npm run preview
 
-## Review checklist
+## Visual review checklist
 
-- [ ] Surface reads as water at wide, medium and close camera distances.
-- [ ] Wave motion is coherent and does not shimmer or visibly tile.
-- [ ] The same sun direction controls lighting, sun position and shadows.
-- [ ] Daylight, golden-hour, overcast and night presets remain visually distinct.
-- [ ] Reflections remain stable and do not show recursive water artifacts.
-- [ ] Ripple response feels proportional to the event that caused it.
-- [ ] The asset can be adapted without changing the shared lighting contract.
+- [ ] At a glance, the surface reads as water rather than a solid coloured plane.
+- [ ] The sky, sun and nearby environment are clearly reflected on the water.
+- [ ] Reflections bend and break naturally with the broad waves and fine ripples.
+- [ ] Reflections remain visible at grazing angles and do not become a uniform opaque tint.
+- [ ] Surface detail has more than one scale and does not look like obvious repeating stripes.
+- [ ] The water remains believable in wide, medium and close views.
+- [ ] The same material remains coherent under daylight, golden-hour, overcast and night lighting.
+- [ ] The lighting presets do not alter the underlying water texture or roughness.
+- [ ] The water does not shimmer, flicker or show recursive reflection artifacts.
+- [ ] The render has been compared against the user's actual reference photos before visual approval.
 - [ ] Actual project-renderer integration is verified before calling this production-ready.
 
-## Known limitations of this first study
+## Known limitations
 
-- The surface is a finite plane with authored wave displacement, not a full fluid simulation.
-- Refraction, underwater caustics, volumetric absorption, shoreline wetting, physical breaking-wave foam, buoyancy and wake simulation are not implemented.
-- The depth tint is a visual gradient, not derived from measured water depth.
-- Reflection capture is periodic for preview performance, not updated every rendered frame.
-- This is a standalone Vite preview. It has not yet been integrated into the Remotion/Three.js short-rendering pipeline.
+- This is a finite surface with authored waves, not a full fluid simulation.
+- Physically accurate refraction, underwater caustics, volumetric absorption, shoreline wetting, breaking-wave foam, buoyancy and wake simulation are not implemented.
+- The colour gradient is a visual depth cue, not measured water depth.
+- Reflection capture is updated periodically for preview performance, not on every rendered frame.
+- This is a standalone Vite preview. It has not been integrated into the Remotion/Three.js short-rendering pipeline.
+- No final visual approval is claimed until the updated preview has been run and compared against the reference photos.
