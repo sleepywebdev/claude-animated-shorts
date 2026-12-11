@@ -46,6 +46,7 @@ Before building, establish:
 - script, narration text/audio, pronunciation, timing and story beats;
 - visual style and explicit style exclusions;
 - character identities, proportions, costume, accessories and approved views;
+- a character reference sheet for each recurring/important character, showing consistent front, side, rear and three-quarter views, face/headwear, outfit, footwear, accessories and story-relevant props; mark details not supported by references as interpretations for review;
 - scene locations, time of day, weather and environmental conditions;
 - required props, physical actions, interactions and consequences;
 - camera rules and transition permissions;
@@ -107,6 +108,8 @@ Use a deliberate geometry hierarchy:
 - **Secondary:** structural components, openings, panels, limbs, wheels, branches, supports and separate moving parts.
 - **Tertiary:** handles, seams, bolts, trim, rivets, stitching, grooves, edge bevels and other details visible at the final camera distance.
 - **Surface detail:** material variation, decals, wear, dirt, scratches, grain, cracks, moss, foliage variation and fine texture.
+
+For every recurring or visually important character, prepare and review a character reference sheet before detailed construction. The sheet is the visual source for consistent proportions, clothing, face, headwear and accessories across views; see [Character Construction Standard](CHARACTER_CONSTRUCTION.md).
 
 Model from multiple views. Validate front, side, rear, three-quarter, top where relevant, and every shot camera. Do not optimise only for a single screenshot if the object rotates or is seen from multiple angles.
 
