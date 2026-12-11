@@ -123,29 +123,25 @@ At every step ask: “Could an implementing agent follow this instruction withou
 
 The desk review of the current documentation found the following implementation-readiness gaps. These are specification gaps, not evidence that the proposed visual direction is wrong.
 
-### Gap A — Canonical shot data is not fully defined
+### Gap A — Canonical shot data
 
-The master guide specifies the information each shot needs and includes an illustrative YAML record. The hand-off requires a scene/shot schema, and the audit recommends a structured manifest. However, no document yet establishes the canonical machine-readable format, required fields, validation rules, ID conventions or which systems must read it.
+**Resolved in documentation:** [Scene and Shot Planning Standard](SCENE_AND_SHOT_PLANNING.md) now defines the canonical shot-manifest contract, IDs, frame/time convention, required fields, validation and ownership. The implementation should represent this contract in the project's native typed format (TypeScript types are the default recommendation for this Three.js/Remotion repository), with one authoritative record consumed by preview, rendering, camera, animation, audio and QA. A serialised JSON export may be used for inspection or interchange, but must not become a second editable source of truth.
 
-**Why it matters:** the shot planner, renderer, camera tooling, animation, audio cues and QA could each create separate versions of timing and shot data. That would cause mismatched frames, camera paths and sound events.
+The manifest is a data contract, not a demand that every scene be 3D. Each scene explicitly declares its representation: reusable image/reference plate, layered 2D composition, 3D scene, or hybrid. Shots refer to the same scene and shared assets rather than duplicating background descriptions.
 
-**Needed before implementation:** define one canonical scene/shot manifest (JSON or typed equivalent), its required/optional fields, frame/time conventions, stable IDs, validation, versioning and ownership. Renderer, preview tools and QA should consume that same source rather than duplicating or reverse-engineering it.
+### Gap B — Scene continuity and persistent visual changes
 
-### Gap B — Persistent world-state continuity needs an explicit evaluation model
+**Resolved in documentation:** [Scene Continuity and Reference Workflow](SCENE_CONTINUITY_AND_REFERENCE_WORKFLOW.md) defines how a scene reference is reused and how only affected regions, layers, objects or geometry are changed over time. It does not prescribe full 3D simulation.
 
-The guide correctly requires damage, terrain changes, spills and moved objects to persist across shot boundaries. It does not yet specify how the state is represented and evaluated when shots overlap, render out of order, are re-rendered independently or need to begin from a reproducible checkpoint.
+The scene may be an image/reference plate, layered 2D artwork, 3D environment or hybrid. The production system must preserve stable visual anchors (layout, perspective, lighting, character/prop identity and unaffected background regions), record each meaningful change, and carry the resulting visual state into later frames and shots. A hole dug into a reference background, for example, remains visible later without regenerating the entire background.
 
-**Why it matters:** a shot rendered by itself could show an intact prop while the preceding shot leaves it damaged; rendering frames in a different order could produce different results.
+For deterministic rendering, each change is associated with a stable scene/asset ID and a frame/time or event. A frame or shot rendered independently must reconstruct the correct appearance from the approved scene reference plus all applicable changes up to that time. This can be achieved with masks, layers, compositing, generated image edits, 2D deformation, 3D geometry, cached states or a hybrid. Choose the least complex approach that meets the visual requirement. Physics is optional unless the action needs it; visible cause-and-effect and continuity are mandatory.
 
-**Needed before implementation:** define deterministic event/state ownership and time evaluation. Specify how initial state, timed events, resulting state, shot-entry state and checkpoints are derived; how a shot can be rendered independently; and how resets/alternate takes are isolated. A full simulation framework is not prescribed—the data contract is.
+### Gap C — Shared progress and approval ledger
 
-### Gap C — Stage completion and user approval are not represented separately in one shared ledger
+**Resolved in documentation:** [Production Ledger Template](PRODUCTION_LEDGER_TEMPLATE.md) defines a single project-level record for stage/shot status, evidence, user decisions, revisions and requested changes. Technical completion, evidence readiness and user approval are separate fields. The template is the shared record agents must update; chat progress messages are summaries, not the source of truth.
 
-The documents define approval gates and warn against false completion claims, but they do not establish one consistent stage/shot status record that distinguishes work completed, evidence ready, user approval, requested changes and final completion.
-
-**Why it matters:** an agent could report a stage as “done” because code runs even though its visual evidence has not been reviewed, or mistake a technical pass for user approval.
-
-**Needed before implementation:** use a shared progress/approval ledger with the statuses and separate approval field defined in this protocol. Each gate should link to its evidence and record the decision, date/revision and requested changes.
+The ledger records status, owner, evidence links, revision/commit, review date, user decision and follow-up. No stage is marked approved without explicit user approval.
 
 ## 9. Dry-run boundary
 
