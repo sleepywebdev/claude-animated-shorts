@@ -23,9 +23,9 @@ export function createWaterSurface({size=240,segments=160,waveScale=1,speedScale
   }
   geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
   const material=new THREE.MeshPhysicalMaterial({
-    color:"#ffffff",vertexColors:true,roughness:.38,metalness:0,
-    clearcoat:.18,clearcoatRoughness:.32,envMap:environmentMap,
-    envMapIntensity:.22,side:THREE.DoubleSide
+    color:"#ffffff",vertexColors:true,transparent:true,opacity:.82,depthWrite:false,
+    roughness:.16,metalness:0,clearcoat:.72,clearcoatRoughness:.12,
+    envMap:environmentMap,envMapIntensity:.85,side:THREE.DoubleSide
   });
   const mesh=new THREE.Mesh(geometry,material);
   mesh.name="WaterSurface"; mesh.receiveShadow=true; mesh.castShadow=false;
