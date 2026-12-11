@@ -52,10 +52,10 @@ try{
   const water=createWaterSurface({environmentMap:reflectionTarget.texture});scene.add(water.mesh);
 
   const presets={
-    day:{azimuth:42,elevation:39,sun:"#fff1d5",sunIntensity:3.2,hemi:.72,top:"#28649a",horizon:"#b7d8e7",ground:"#19394a",roughness:.38,exposure:1.12,env:.22},
-    golden:{azimuth:8,elevation:8,sun:"#ffad69",sunIntensity:4.4,hemi:.48,top:"#5b527e",horizon:"#f6bd91",ground:"#352f45",roughness:.38,exposure:1.08,env:.22},
-    overcast:{azimuth:125,elevation:58,sun:"#e5efff",sunIntensity:.75,hemi:1.35,top:"#75899d",horizon:"#c0cbd2",ground:"#455b66",roughness:.38,exposure:1,env:.22},
-    night:{azimuth:155,elevation:32,sun:"#a9c9ff",sunIntensity:.34,hemi:.22,top:"#07152f",horizon:"#263b5c",ground:"#07111e",roughness:.38,exposure:1,env:.22}
+    day:{azimuth:42,elevation:39,sun:"#fff1d5",sunIntensity:3.2,hemi:.72,top:"#28649a",horizon:"#b7d8e7",ground:"#19394a",roughness:.16,exposure:1.12,env:.85},
+    golden:{azimuth:8,elevation:8,sun:"#ffad69",sunIntensity:4.4,hemi:.48,top:"#5b527e",horizon:"#f6bd91",ground:"#352f45",roughness:.16,exposure:1.08,env:.85},
+    overcast:{azimuth:125,elevation:58,sun:"#e5efff",sunIntensity:.75,hemi:1.35,top:"#75899d",horizon:"#c0cbd2",ground:"#455b66",roughness:.16,exposure:1,env:.85},
+    night:{azimuth:155,elevation:32,sun:"#a9c9ff",sunIntensity:.34,hemi:.22,top:"#07152f",horizon:"#263b5c",ground:"#07111e",roughness:.16,exposure:1,env:.85}
   };
   function applyPreset(name){
     const p=presets[name]??presets.day,az=THREE.MathUtils.degToRad(p.azimuth),el=THREE.MathUtils.degToRad(p.elevation);
