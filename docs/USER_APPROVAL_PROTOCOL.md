@@ -1,5 +1,7 @@
 # User Approval Protocol
 
+Follow [Progress Reporting and Dry-Run Protocol](PROGRESS_REPORTING_AND_DRY_RUN.md) for update cadence, question thresholds, uncertainty handling and stage-status reporting. Progress updates do not replace approval; approval must still be explicitly recorded at the required gates.
+
 ## Principle
 The user approves creative direction and materially significant visual/technical choices. The agent must not silently substitute its own preference.
 
