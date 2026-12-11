@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animated Shorts Production"
+  short_description: "Plan, build and review animated shorts using the repository workflow"
+  default_prompt: "Use the animated-shorts-production skill. First inspect the current workspace and audit what is implemented; then follow the documented planning, dry-run, approval and production stages. Do not start building before the planning gates."
