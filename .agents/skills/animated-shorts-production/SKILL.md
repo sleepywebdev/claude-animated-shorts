@@ -109,7 +109,9 @@ See `docs/LIGHTING_AND_PRESETS.md`.
 
 ## Character and interaction contract
 
-The target workflow's intended character system is an articulated 3D rig driving a stable stylised 2D appearance. Evaluate FK/IK, foot planting, hand targets/grips, stable turn behaviour, adjustable/blended facial parameters, clothing/hair/accessory attachment and coherent scene lighting. The invisible-cylinder/wrapped-clothing analogy is a design concept, not a mandate for a literal cylinder or a specific DCC application.
+Before detailed character construction, create a **character reference sheet** for every recurring or visually important character. It should show consistent full-body front, side, rear and three-quarter views, a neutral pose, defining face/headwear, clothing layers and colours, footwear, distinctive accessories, and any important props. Add expressions and action poses where the story needs them. Use supplied frames as evidence; mark unseen details as interpretations for review rather than inventing them as facts. The sheet is a design deliverable, not proof that a rig exists. Show it to the user for review and preserve approved revisions.
+
+The target workflow's intended character system is an articulated 3D rig driving a stable stylised 2D appearance. Evaluate FK/IK, foot planting, hand targets/grips, stable turn behaviour, adjustable/blended facial parameters, clothing/hair/accessory attachment and coherent scene lighting. The invisible-cylinder/wrapped-clothing analogy is a design concept: imagine an invisible rounded body form with the character's outfit wrapped around it, so the same clothing and accessories remain coherent as the character turns. It is not a mandate for a literal cylinder or a specific DCC application.
 
 A handful of authored poses, a fixed expression lookup or a camera-facing plane card is not a full general-purpose articulated rig. Build a representative proof (full turn, contact/reach, walk/plant, expression blend) and show it before committing to a materially different interpretation.
 
