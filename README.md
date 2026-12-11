@@ -46,6 +46,10 @@ Specialist standards:
 - [Production ledger template](docs/PRODUCTION_LEDGER_TEMPLATE.md)
 - [Implementation hand-off](docs/IMPLEMENTATION_HANDOFF.md)
 
+## User-supplied storyboard references
+
+The recovered WWI trenches storyboard set is catalogued in [User Reference Register](docs/USER_REFERENCE_REGISTER.md). It contains 13 distinct images across sheets 1, 2, 3, 6, 7, 8, 9 and 10, with alternate versions retained. The binary image pack is prepared separately and is not considered committed until its files are verified in the repository.
+
 ## Existing reusable material
 
 | Path | Purpose |
