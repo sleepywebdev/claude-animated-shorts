@@ -1,0 +1,36 @@
+name: Water preview build
+
+on:
+  pull_request:
+    paths:
+      - "inspiration-assets/water/**"
+      - ".github/workflows/water-preview-build.yml"
+  push:
+    branches:
+      - assets/water-inspiration
+      - codex/production-skill
+    paths:
+      - "inspiration-assets/water/**"
+      - ".github/workflows/water-preview-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: inspiration-assets/water
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build water preview
+        run: npm run build

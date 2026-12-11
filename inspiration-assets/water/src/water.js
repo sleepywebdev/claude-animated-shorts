@@ -13,7 +13,7 @@ export function createWaterSurface({size=240,segments=160,waveScale=1,speedScale
   const positions=geometry.attributes.position;
   const basePositions=positions.array.slice();
   const colors=[];
-  const near=new THREE.Color("#27b8bd"), middle=new THREE.Color("#087da5"), deep=new THREE.Color("#06345f");
+  const near=new THREE.Color("#777d70"), middle=new THREE.Color("#626b60"), deep=new THREE.Color("#46534e");
   const colour=new THREE.Color();
   for(let i=0;i<positions.count;i++){
     const z=basePositions[i*3+2], t=THREE.MathUtils.clamp((size*.5-z)/size,0,1);
@@ -23,9 +23,9 @@ export function createWaterSurface({size=240,segments=160,waveScale=1,speedScale
   }
   geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
   const material=new THREE.MeshPhysicalMaterial({
-    color:"#ffffff",vertexColors:true,roughness:.16,metalness:.02,
-    clearcoat:.95,clearcoatRoughness:.09,envMap:environmentMap,
-    envMapIntensity:1.25,side:THREE.DoubleSide
+    color:"#ffffff",vertexColors:true,transparent:true,opacity:.9,depthWrite:false,
+    roughness:.035,metalness:0,clearcoat:1,clearcoatRoughness:.025,
+    envMap:environmentMap,envMapIntensity:1.6,side:THREE.DoubleSide
   });
   const mesh=new THREE.Mesh(geometry,material);
   mesh.name="WaterSurface"; mesh.receiveShadow=true; mesh.castShadow=false;

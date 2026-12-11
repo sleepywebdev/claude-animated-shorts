@@ -21,27 +21,23 @@ This guide is the controlling production standard for the new target workflow. R
 9. **Show the user actual results.** Do not treat a plan, code diff or technical explanation as visual approval. Present representative rendered frames, turntables, motion previews or playblasts at the approval gates.
 10. **Do not hide uncertainty.** If a reference is missing, a model cannot be identified confidently, a visual target is ambiguous, or a task cannot be completed to the required quality, state that clearly and ask for what is needed.
 
-## 2. The production pipeline at a glance
+## 2. The creative process
 
-The order below is the required default. Some work can overlap after dependencies are stable, but stages cannot be skipped merely to save time.
+Use this simple five-step process for **every planned scene and shot**. Plan the whole short before detailed production begins.
 
-| Stage | Work | Required exit evidence |
-|---|---|---|
-| 0. Brief and reference lock | Gather story, visual references, constraints, audio and approvals | Approved brief and reference register |
-| 1. Scene/shot planning | Break narration into scenes and shots; specify action, staging, camera and continuity | Complete shot bible and timeline |
-| 2. Greybox/blockout | Build spatially accurate low-detail scene and rough camera paths | All shots readable and spatially feasible |
-| 3. Primary modelling | Replace blockout with correct silhouettes and main forms | Approved multi-angle model previews |
-| 4. Secondary/tertiary modelling | Add independent components, structural details and fine details | Complete asset review; no placeholder geometry |
-| 5. Materials and textures | Assign coherent, detailed, style-matched surface response | Material turntables and lighting-neutral review |
-| 6. Environment and scene reference | Establish reusable background/reference, layers, environment assets and atmosphere in the chosen representation | Scene continuity review from all planned cameras |
-| 7. Interaction and persistent visual changes | Implement required contact, object changes and local scene edits using the suitable 2D/3D/hybrid method | Interaction tests prove visible cause/effect and continuity |
-| 8. Lighting | Implement global/local lighting and lighting presets | Same assets reviewed across required lighting states |
-| 9. Character construction and animation | Rig, draw, deform, animate, light and integrate characters | Pose, turn, contact and expression tests |
-| 10. Camera choreography | Refine continuous camera motion and transitions against narration | Full shot playblast with no unintended static/jerky movement |
-| 11. Rendering and finishing | Render, composite, colour manage, mix and export | Full-resolution draft and technical checks |
-| 12. QA and approval | Inspect every shot, frame range, continuity and audio cue | User approval and reproducible final output |
+1. **Plan every scene and shot.** Decide what the audience should see, what happens in each shot, how the shots connect, and what the camera needs to reveal. References guide the look; they are not templates to copy exactly.
+2. **Block out the scene.** Use plain grey, untextured shapes to work out the layout, scale, staging and camera views. Keep this rough. Do not spend time decorating it.
+3. **Create the actual models and shapes.** Replace the rough shapes with the forms the scene needs. Important objects must have recognisable, properly shaped forms. A car or aircraft that needs to read in 3D should be an actual model, not a flat image or a texture standing in for its shape.
+4. **Add materials, textures and detail.** Give each surface an intentional appearance that suits the real-world material and the visual references. A flat colour or arbitrary gloss is not a finished material. Review the result so, for example, water looks reflective and fluid rather than like a solid coloured surface.
+5. **Add lighting and finish the camera movement.** Light the scene coherently, then refine creative camera angles and smooth movement. Avoid sudden jerks and hard cuts by default.
 
-**Important sequencing nuance:** camera intent is planned in Stage 1 and tested with temporary cameras in Stage 2. Stage 10 is the final choreography and polish pass, not the first time anyone thinks about the camera.
+Keep continuity between shots: reuse scene elements that are already right, and make changes caused by actions remain visible in later shots.
+
+This is the creative process the AI should understand. It is not a requirement to use a specific application, rendering technique or complicated system. Choose the simplest method that delivers the intended result. The technical sections below are reference material for the parts that need them; they are not extra stages and their full checklists do not apply to every scene or asset. Keep explanations to the user clear and free of unnecessary jargon.
+
+## 3. Supporting production guidance
+
+The sections below explain particular requirements in more detail. Consult the relevant parts when needed; do not treat every technical detail as mandatory for every shot.
 
 ## 3. Stage 0 — Brief and reference lock
 
@@ -50,6 +46,7 @@ Before building, establish:
 - script, narration text/audio, pronunciation, timing and story beats;
 - visual style and explicit style exclusions;
 - character identities, proportions, costume, accessories and approved views;
+- a character reference sheet for each recurring/important character, showing consistent front, side, rear and three-quarter views, face/headwear, outfit, footwear, accessories and story-relevant props; mark details not supported by references as interpretations for review;
 - scene locations, time of day, weather and environmental conditions;
 - required props, physical actions, interactions and consequences;
 - camera rules and transition permissions;
@@ -111,6 +108,8 @@ Use a deliberate geometry hierarchy:
 - **Secondary:** structural components, openings, panels, limbs, wheels, branches, supports and separate moving parts.
 - **Tertiary:** handles, seams, bolts, trim, rivets, stitching, grooves, edge bevels and other details visible at the final camera distance.
 - **Surface detail:** material variation, decals, wear, dirt, scratches, grain, cracks, moss, foliage variation and fine texture.
+
+For every recurring or visually important character, prepare and review a character reference sheet before detailed construction. The sheet is the visual source for consistent proportions, clothing, face, headwear and accessories across views; see [Character Construction Standard](CHARACTER_CONSTRUCTION.md).
 
 Model from multiple views. Validate front, side, rear, three-quarter, top where relevant, and every shot camera. Do not optimise only for a single screenshot if the object rotates or is seen from multiple angles.
 
@@ -292,6 +291,7 @@ Before selecting modelling, asset, image-generation, simulation or agent tools, 
 - [Lighting and presets](LIGHTING_AND_PRESETS.md)
 - [Character construction](CHARACTER_CONSTRUCTION.md)
 - [Animation and character interaction](ANIMATION_AND_CHARACTER_INTERACTION.md)
+- [Animation, camera and character construction research](ANIMATION_AND_CHARACTER_STUDY.md) — technique findings only; no borrowed visual-style mandate
 - [Cinematography and camera](CINEMATOGRAPHY_AND_CAMERA.md)
 - [Rendering and post-processing](RENDERING_AND_POST_PROCESSING.md)
 - [Quality assurance](QUALITY_ASSURANCE.md)
