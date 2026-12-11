@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a2b"><title>Water — Inspiration Asset</title>
+</head>
+<body>
+<main id="app">
+<section class="hud" aria-label="Water preview controls">
+<div class="heading"><p class="eyebrow">INSPIRATION ASSET / 001</p><h1>Water</h1><p class="subheading">A reusable, light-responsive water surface study.</p></div>
+<div class="controls">
+<label><span>Lighting preset</span><select id="lighting"><option value="day">Daylight</option><option value="golden">Golden hour</option><option value="overcast">Overcast</option><option value="night">Night</option></select></label>
+<label class="range-control"><span>Wave intensity <output id="wave-value">100%</output></span><input id="wave" type="range" min="0" max="180" value="100"></label>
+<label class="range-control"><span>Wave speed <output id="speed-value">100%</output></span><input id="speed" type="range" min="0" max="200" value="100"></label>
+</div>
+<p class="hint">Click or tap the water to create a ripple.</p>
+</section>
+<div id="viewport" aria-label="Interactive 3D water preview"></div>
+<div class="footer"><span>THREE-DIMENSIONAL GEOMETRY</span><span>SHARED SUN LIGHT · PBR MATERIAL · DETERMINISTIC WAVES</span></div>
+<div id="error" role="alert" hidden></div>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body></html>
