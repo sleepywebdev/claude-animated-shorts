@@ -18,9 +18,13 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
 | `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
 
-## Target animation upgrade audit
+## Approved production direction
 
-The current skill is the bridge-focused, card-based character pipeline. It is not yet the articulated 3D-skeleton / per-pose 2D character system described in the reference-animation breakdown. See the [reference animation audit and upgrade specification](docs/REFERENCE_ANIMATION_AUDIT_AND_UPGRADE_SPEC.md) for the verified implementation gaps, concrete defects, proposed architecture, frame-sheet workflow and implementation hand-off. This is a documentation-first plan; executable code and visual generation require user consultation before implementation.
+The [Production Master Guide](docs/PRODUCTION_MASTER_GUIDE.md) is the controlling standard for the new articulated-2D-character-in-a-3D-world workflow. It defines the full production sequence from reference lock and shot planning through greyboxing, detailed modelling, materials, environment, physical interaction, lighting, character rigging/animation, continuous camera choreography, rendering and QA.
+
+The master guide links to detailed specialist standards for every stage, including user approval and implementation hand-off. These rules are approved production requirements, not claims that the new pipeline is already implemented.
+
+The existing bridge/card workflow remains a separate pipeline and must not be replaced or destabilised as part of the new system. See the [reference animation audit and upgrade specification](docs/REFERENCE_ANIMATION_AUDIT_AND_UPGRADE_SPEC.md) for the verified repository audit, current gaps, architecture recommendation and implementation notes.
 
 ## Install
 1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).
