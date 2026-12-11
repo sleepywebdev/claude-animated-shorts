@@ -12,7 +12,7 @@ Open the repository in Codex and ask it to use the **animated-shorts-production*
 
 > Use the animated-shorts-production skill. Create a polished animated short about [TOPIC]. Start by inspecting the workspace and auditing which production stages are implemented; follow the documented planning and approval process. Do not start building before the dry run and planning gates.
 
-The skill instructs Codex to read the controlling production guide and relevant specialist standards, inspect the actual workspace, report implementation gaps honestly, plan the complete short, work stage by stage, show rendered evidence and preserve the existing bridge/card workflow.
+The skill follows a simple five-step creative process: plan every scene and shot, block out in plain grey shapes, create the actual models, add appropriate textures and surface detail, then light the scene and finish the camera movement. Technical standards are supporting references to use when relevant, not extra stages or mandatory jargon-heavy checklists. Codex must inspect the actual workspace, report implementation gaps honestly, show real visual evidence and preserve the existing bridge/card workflow.
 
 ## Important implementation status
 
