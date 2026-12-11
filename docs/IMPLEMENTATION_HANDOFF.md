@@ -3,6 +3,10 @@
 ## Audience
 This document is for the coding/visual agent working in the user's VS Code environment.
 
+## Progress reporting and consultation
+
+Follow [Progress Reporting and Dry-Run Protocol](PROGRESS_REPORTING_AND_DRY_RUN.md) throughout the hand-off and implementation. Give the user a useful starting update, report meaningful milestones and blockers, and provide evidence at review gates. Ask one clear question at a time only when the answer changes a consequential decision. Do not silently assume approval. Before substantial implementation, complete the documented desk-based dry run and report only genuine gaps.
+
 ## Before implementation
 1. Read the Production Master Guide and the relevant specialist standards.
 2. Inspect repository status, branch, project structure, package versions and current render commands.
