@@ -14,7 +14,7 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | `templates/audio/` | The synthesized sound: SFX, march music, the mix with ducking and loudness |
 | `templates/scripts/` | Stills, side-by-side sheets, shot merge and frame-by-frame QA helpers |
 
-## Approved production direction
+## Inspiration asset library\n\nThe optional [inspiration asset library](inspiration-assets/README.md) contains adaptable technical and visual studies. Its examples are not mandatory designs; actual model geometry is used for objects whose shape, components or motion must read in 3D, while textures describe surface detail. The first water study is in [inspiration-assets/water](inspiration-assets/water/README.md).\n\n## Approved production direction
 
 The [Production Master Guide](docs/PRODUCTION_MASTER_GUIDE.md) is the controlling standard for the new animated-shorts workflow, including articulated stylised 2D characters. It defines the full production sequence from reference lock and shot planning through greyboxing, detailed asset creation, materials, environment, visual interactions, lighting, character rigging/animation, continuous camera choreography, rendering and QA. A scene does not have to be a simulated 3D world: reusable image references, layered 2D scenes, 3D scenes and hybrid representations are all permitted. Unchanged backgrounds are reused rather than recreated frame by frame.
 
