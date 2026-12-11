@@ -1,4 +1,4 @@
-# AI Tool Governance — Three.js Production Workflow
+# AI Tool Governance — Scene and Asset Production Workflow
 
 **Status:** Approved governance standard for the documented target workflow.  
 **Scope:** Tool selection, agent responsibilities, asset sourcing, procedural construction, visual generation, reference research, verification and user approval.  
@@ -10,7 +10,7 @@
 
 The AI must first understand the object, shot, visual target, interaction and quality requirement. Only then may it choose a construction or assistance tool. It must not choose a convenient tool first and force the scene into whatever that tool can produce.
 
-The Three.js scene is the runtime source of truth for the target 3D workflow. A reference image, generated image, asset-library preview, modelling-tool viewport or code description is not proof that the final Three.js scene works.
+The approved scene representation and the actual project renderer are the source of truth for each shot. A reference image, generated image, asset-library preview, modelling-tool viewport or code description is not proof that the integrated final output works. A scene may be image-based, layered 2D, 3D or hybrid.
 
 ## 2. Mandatory decision order
 
@@ -28,19 +28,22 @@ For each asset, effect, character feature or scene task, the agent must:
 
 Do not skip directly from a written description to a finished-looking claim.
 
-## 3. Three.js is the runtime source of truth
+## 3. The actual project renderer is the source of truth
 
-All final 3D assets and systems must be compatible with the project's actual Three.js runtime and render pipeline.
+Use the project's actual render/composition pipeline for final output. In this repository, Remotion remains the composition/render host where already used. Three.js is the runtime source of truth for 3D assets and systems, but it is not mandatory for every scene or background. Image references, layered 2D compositions and hybrid scenes are valid when they meet the shot requirements.
 
-- The final scene must instantiate, animate, light and render the asset through the project.
+- A 3D asset must instantiate, animate, light and render through the project's Three.js runtime.
+- An image/reference plate or layered 2D scene must be reusable, editable where required, and reproducibly composited through the project pipeline.
+- A hybrid scene must define which elements belong to the 2D/reference and 3D layers and how depth, occlusion, lighting and camera movement are reconciled.
 - Imported assets must be checked for scale, orientation, origin, transforms, normals, UVs, material compatibility, animation/rig compatibility and dependencies.
 - Any conversion or preprocessing step must be reproducible and documented.
 - Materials must obey the project's colour-management, tone-mapping and lighting conventions.
 - Geometry must work from the actual camera paths, not only in an external modelling viewport.
-- Interactive components must expose meaningful transforms, pivots, contact points or state interfaces to the runtime.
+- Interactive 3D components must expose meaningful transforms, pivots, contact points or state interfaces to the runtime. 2D/reference-based changes must expose stable target regions/layers, timing and resulting visual states.
 - The project must not depend on a modeller being open or on undocumented manual steps to reproduce the final render.
+- Reuse approved scene references and unchanged background regions; do not regenerate the whole background for every frame when only a local change is needed.
 
-Blender or another DCC application may be used as an authoring or inspection tool if useful, but it is not a substitute for the required Three.js implementation. The invisible-cylinder character analogy does not imply Blender use.
+Blender or another DCC application may be used as an authoring or inspection tool if useful, but it is not a substitute for integration into the actual project pipeline. The invisible-cylinder character analogy does not imply Blender use.
 
 ## 4. Construction methods: choose per object
 
@@ -122,13 +125,15 @@ If web research is used, record source URLs and access dates in the asset/refere
 
 Generated images may be useful for concept exploration, moodboards, colour studies, decals or texture sources where permitted. They are not automatically usable final assets.
 
-A generated image cannot replace real 3D geometry when the requirement includes:
-- changing viewpoint or a camera orbit;
-- visible thickness, silhouette or parallax;
-- occlusion by or between separate components;
-- deformation, collision or physical contact;
-- cast shadows that must respond to scene lighting;
-- persistent world-state changes.
+A single generated/reference image is insufficient on its own when the shot requires:
+- large viewpoint changes or a camera orbit beyond the reference's supported perspective;
+- visible thickness, changing silhouette or parallax that the plate cannot provide;
+- occlusion by or between independently moving components;
+- deformation, collision or physical contact that must be represented accurately;
+- cast shadows that must respond dynamically to changing scene lighting;
+- persistent local changes that cannot be retained consistently by an image edit or layer.
+
+These requirements do not automatically mandate a complete 3D world. Extend the reference, separate layers, add selected 3D elements, use compositing or choose a hybrid. Use full 3D only where it materially solves the shot requirement.
 
 If a generated image is used as a texture or decal, check perspective distortion, seams, resolution, style consistency, transparency, licence/terms and whether it remains plausible across all required views. Do not bake lighting or shadows into a texture when the object must respond to changing lighting.
 
@@ -209,7 +214,7 @@ Evidence must be clearly labelled:
 
 - **Concept/reference:** external or generated inspiration; not the project output.
 - **Model preview/turntable:** asset inspection; may not include final scene integration.
-- **Three.js runtime render:** output produced by the actual project renderer.
+- **Project runtime render:** output produced by the actual project pipeline (including image/2D composition, Three.js elements or a hybrid).
 - **Playblast:** timed preview of the actual animation/camera path; may be lower quality.
 - **Final render:** approved export settings and complete audio/video output.
 
@@ -250,7 +255,7 @@ Tool selection and use are complete only when:
 - the method was chosen from the shot/object requirements, not convenience;
 - any external asset has passed the acceptance checklist and has provenance/licence records;
 - generated imagery is correctly classified as concept, texture or other permitted use;
-- the final result works in the actual Three.js runtime;
+- the final result works in the actual project renderer; any 3D elements work in the Three.js runtime;
 - geometry, materials, pivots, animation and interactions satisfy their relevant specialist standards;
 - actual render/playback evidence has been inspected;
 - material trade-offs and unresolved limitations are disclosed;
