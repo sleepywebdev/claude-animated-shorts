@@ -1,23 +1,23 @@
 # Water — Inspiration Asset 001
 
-**Status:** Simple water appearance study; not an approved final art direction.  
+**Status:** Adjustable water appearance study; not an approved final art direction.  
 **Purpose:** A reusable water surface that can be adapted to the requirements of an individual short.
 
 ## Look
 
-This version deliberately returns to the earlier, simpler water surface. The colour is now a muted natural grey-green rather than bright blue/turquoise. It is opaque, with only a restrained hint of reflection. It should read as a solid-looking stylised water surface, not a mirror or a transparent glass sheet.
+The current direction is muted natural grey-green water that is slightly transparent, with clearly visible but natural reflections. It should feel like water rather than a solid painted surface, glass, or a mirror. The transparency and reflections should remain balanced: enough to give the surface depth and reflect the surroundings, without making it look colourless or excessively glossy.
 
-Keep this look adjustable for the scene. If the story needs a blue ocean, muddy river, reflective lake, stylised water or another treatment, adapt the colour and surface response to that shot rather than forcing one appearance everywhere.
+Keep this look adjustable for the scene. A lake, river, ocean, puddle or stylised body of water may need different colour, transparency, wave scale and reflection strength. References should inspire the result, not lock every scene to one appearance.
 
 ## Construction
 
 - A subdivided plane is displaced by a small number of smooth, deterministic waves.
 - The surface uses a muted grey-green colour gradient, with darker colour toward the distance/depth.
-- The material remains opaque. It has moderate roughness and a low reflection contribution, so highlights are subtle rather than glossy.
+- The material is slightly transparent and uses the scene's dynamic environment map for visible reflections.
 - The preview retains the original lighting presets and their shared sun direction, visible sun and renderer-generated shadows.
 - Clicking/tapping the surface adds a simple expanding ripple.
 
-This is intentionally a straightforward asset. It does not add layered normal maps, extra wave systems or complex reflection treatment.
+The implementation stays intentionally straightforward. It does not add layered normal maps, extra wave systems or a full fluid simulation.
 
 ## Run online
 
@@ -41,8 +41,8 @@ For a production build:
 ## Review checklist
 
 - [ ] Water reads as muted grey-green rather than bright blue.
-- [ ] Surface remains opaque-looking.
-- [ ] Reflections and highlights are subtle, not mirror-like.
+- [ ] The surface is slightly transparent and has visible reflections.
+- [ ] Reflections feel natural, not mirror-like.
 - [ ] Wave motion stays smooth and restrained.
 - [ ] The look can be adjusted to suit the actual scene.
 
