@@ -5,7 +5,7 @@
 
 ## Look
 
-The current direction is muted natural grey-green water that is slightly transparent, with clearly visible but natural reflections. It should feel like water rather than a solid painted surface, glass, or a mirror. The transparency and reflections should remain balanced: enough to give the surface depth and reflect the surroundings, without making it look colourless or excessively glossy.
+The current direction is muted natural grey-green water that is slightly transparent, with a strong, mirror-like reflection of the surrounding sky and objects. Reflections should dominate the surface appearance, while subtle wave movement gently distorts them so it still reads as water rather than a perfectly flat mirror. Keep the muted grey-green body colour visible beneath the reflections.
 
 Keep this look adjustable for the scene. A lake, river, ocean, puddle or stylised body of water may need different colour, transparency, wave scale and reflection strength. References should inspire the result, not lock every scene to one appearance.
 
@@ -42,7 +42,7 @@ For a production build:
 
 - [ ] Water reads as muted grey-green rather than bright blue.
 - [ ] The surface is slightly transparent and has visible reflections.
-- [ ] Reflections feel natural, not mirror-like.
+- [ ] Reflections are strong and mirror-like, gently distorted by the waves.
 - [ ] Wave motion stays smooth and restrained.
 - [ ] The look can be adjusted to suit the actual scene.
 
