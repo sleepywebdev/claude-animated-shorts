@@ -184,3 +184,19 @@ Before calling a short complete, verify and report:
 - [ ] Final export settings, revision and deliverables recorded.
 
 A checklist item may be marked not applicable only with a reason. Never present a documented target as an implemented feature.
+
+
+## Repository-specific assets, templates and helper scripts
+
+Use these repository materials as working references, not as proof that the new target pipeline already exists:
+
+- `docs/REFERENCE_ANIMATION_AUDIT_AND_UPGRADE_SPEC.md`: detailed baseline audit of the original repository, distinctions between the legacy bridge/card implementation and the target articulated-character architecture, known defects and implementation hand-off. Re-check the current checkout before relying on historical findings.
+- `templates/SCRIPT_example.md`: starting structure for a script/story brief; adapt it to the current approved story and shot-manifest contract.
+- `templates/sandbox_index_example.tsx`: example entry-point pattern for isolated Remotion sandbox renders.
+- `templates/bridge/`: inspect the actual bridge implementation when preserving or extending that specific look. Key responsibilities are split across `story.ts` (shot/camera timeline), `build.ts` and `paint.ts` (world geometry/material painting), `world.ts` and `lights.ts` (environment and day/golden lighting), `toon.ts` and `cast.ts` (procedural character drawings/cards), `cardshade.ts` (card lighting), and `Bridge.tsx`, `ink.ts`, `lensblur.ts`, `grade.ts` (composition/post).
+- `templates/audio/`: inspect `timeline.py`, `sfx_gen.py`, `sfx.py`, `music.py`, `instruments.py`, `dsp.py` and `mix.py` before reusing or extending the procedural audio workflow. Confirm dependencies, output paths, timing assumptions and licensing requirements in the actual host project.
+- `templates/scripts/`: inspect `bridge-stills.mjs`, `bridge_shots.py`, `bridge_merge.py`, `sbs_sheet.py` and `short_qa.py` before use. Some are project templates with placeholder/local paths; verify and adapt them to the user's actual workspace rather than running them blindly.
+- `.github/workflows/`: existing workflows are project-specific frame-sheet helpers, not a full production CI pipeline. Read their branch, path and environment assumptions before changing or invoking them.
+- `inspiration-assets/`: optional technical/visual studies. Read each study's README for its status and limitations. The water study is standalone and not yet part of the Remotion render host.
+
+For every reuse, record the source file, required adaptation, actual command executed and result. Do not copy old bridge-specific numerical look values into the new style as universal rules. Treat them as one established style profile only when the user asks for that style.
